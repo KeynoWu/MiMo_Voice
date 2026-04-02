@@ -20,31 +20,17 @@
 pip install -r requirements.txt
 ```
 
-### 2. 配置 API Key
-
-复制配置模板并填入你的 API Key：
-
-```bash
-cp .env.example .env
-```
-
-编辑 `.env` 文件：
-
-```env
-MIMO_API_KEY=your_api_key_here
-```
-
-获取 API Key：[小米 API 平台](https://platform.xiaomimimo.com/#/console/api-keys)
-
-### 3. 启动服务
+### 2. 启动服务
 
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 4. 访问应用
+### 3. 访问应用
 
 浏览器打开 http://localhost:8000
+
+首次使用需要输入 MiMoTTS API Key，可在 [小米 API 平台](https://platform.xiaomimimo.com/#/console/api-keys) 获取。
 
 ## API 接口
 
