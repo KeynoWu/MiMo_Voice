@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}MiMo Voice - 历史记录{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <div class="page-header">
+        <h1>历史记录</h1>
+        <div class="filter-group">
+            <button class="btn btn-small {% if not request.query_params.get('favorite') %}active{% endif %}" onclick="filterHistory(false)">全部</button>
+            <button class="btn btn-small {% if request.query_params.get('favorite') == 'true' %}active{% endif %}" onclick="filterHistory(true)">收藏</button>
+        </div>
+    </div>
+
+    <div id="history-list" class="history-list">
+        <!-- 历史记录通过 JS 动态生成 -->
+        <div class="loading">加载中...</div>
+    </div>
+
+    <div class="load-more" style="display: none;">
+        <button class="btn btn-outline" onclick="loadMore()">加载更多</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let currentPage = 0;
+    const pageSize = 20;
+    let favoriteOnly = false;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        favoriteOnly = params.get('favorite') === 'true';
+        await loadHistory();
+    });
+</script>
+{% endblock %}

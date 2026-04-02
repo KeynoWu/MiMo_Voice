@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MiMo Voice{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <!-- 背景声波动画 -->
+    <div class="soundwave-bg" aria-hidden="true">
+        <script>
+            for(let i = 0; i < 60; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'soundwave-bar';
+                bar.style.animationDelay = (i * 0.1) + 's';
+                document.currentScript.parentElement.appendChild(bar);
+            }
+        </script>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="/">MiMo Voice</a>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">转换</a>
+            <a href="/history" class="{% if request.url.path == '/history' %}active{% endif %}">历史记录</a>
+            <button class="settings-btn" onclick="showSettingsModal()" title="设置 API Key">⚙️</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>基于小米 MiMoTTS 构建 | <a href="https://platform.xiaomimimo.com" target="_blank">官方平台</a></p>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

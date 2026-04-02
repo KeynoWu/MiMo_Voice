@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}MiMo Voice - 文字转语音{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="converter-panel">
+        <h1>文字转语音</h1>
+        <p class="subtitle">输入文字，选择风格，一键生成语音</p>
+
+        <div class="form-group">
+            <label for="text-input">输入文本</label>
+            <textarea id="text-input" placeholder="请输入要转换的文字..." rows="6"></textarea>
+            <div class="text-counter">
+                <span id="char-count">0</span> 字符
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="style-select">选择风格</label>
+            <select id="style-select">
+                <option value="默认">默认 - 普通朗读</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="speed-select">语速调节</label>
+            <div class="speed-control">
+                <button class="speed-btn" data-speed="慢速">🐢 慢速</button>
+                <button class="speed-btn active" data-speed="正常">🎵 正常</button>
+                <button class="speed-btn" data-speed="快速">🐰 快速</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="voice-select">音色选择</label>
+            <div class="voice-control">
+                <button class="voice-btn active" data-voice="mimo_default">🇨🇳 中文</button>
+                <button class="voice-btn" data-voice="default_en">🇺🇸 英文</button>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="convert-btn" class="btn btn-primary" onclick="convertText()">
+                <span class="btn-text">生成语音</span>
+                <span class="btn-loading" style="display: none;">处理中...</span>
+            </button>
+            <button id="batch-btn" class="btn btn-secondary" onclick="showBatchModal()">
+                批量转换
+            </button>
+        </div>
+
+        <div id="result-panel" class="result-panel" style="display: none;">
+            <h3>生成结果</h3>
+            <div class="audio-player">
+                <audio id="audio-player" controls></audio>
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-small" onclick="downloadAudio()">下载音频</button>
+                <button class="btn btn-small btn-outline" onclick="addToHistory()">查看历史</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="style-preview">
+        <h3>风格预览</h3>
+        <div id="style-grid" class="style-grid">
+            <!-- 风格卡片通过 JS 动态生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- 批量转换模态框 -->
+<div id="batch-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>批量转换</h3>
+            <span class="close-btn" onclick="closeBatchModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>每行一条文本，将按顺序批量转换</p>
+            <textarea id="batch-input" placeholder="第一行文本&#10;第二行文本&#10;..." rows="10"></textarea>
+            <div class="form-group">
+                <label for="batch-style">统一风格</label>
+                <select id="batch-style">
+                    <option value="默认">默认</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="batch-voice">音色选择</label>
+                <select id="batch-voice">
+                    <option value="mimo_default">🇨🇳 中文</option>
+                    <option value="default_en">🇺🇸 英文</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeBatchModal()">取消</button>
+            <button class="btn btn-primary" onclick="startBatchConvert()">开始转换</button>
+        </div>
+    </div>
+</div>
+
+<!-- 设置模态框 (API Key 配置) -->
+<div id="settings-modal" class="modal settings-modal" style="display: none;" onclick="handleSettingsModalClick(event)">
+    <div class="modal-content settings-content">
+        <div class="settings-header">
+            <div class="settings-logo">🎙️</div>
+            <h2>MiMo Voice</h2>
+            <p class="settings-subtitle">基于小米 MiMoTTS 的文字转语音服务</p>
+        </div>
+        <span class="settings-close-btn" onclick="closeSettingsModal()">&times;</span>
+        <div class="settings-body">
+            <div class="settings-notice">
+                <p>请输入您的 MiMoTTS API Key 以使用语音合成服务</p>
+                <a href="https://platform.xiaomimimo.com/#/console/api-keys" target="_blank" class="register-link">
+                    🔗 前往 MiMoTTS 控制台获取 API Key →
+                </a>
+            </div>
+            <div class="form-group">
+                <label for="api-key-input">API Key</label>
+                <input type="password" id="api-key-input" placeholder="请输入您的 API Key" autocomplete="off">
+            </div>
+            <div id="api-key-status" class="api-key-status"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary btn-full" id="verify-btn" onclick="verifyAndSaveApiKey()">
+                <span class="btn-text">验证并保存</span>
+                <span class="btn-loading" style="display: none;">验证中...</span>
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}
